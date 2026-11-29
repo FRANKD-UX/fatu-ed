@@ -36,15 +36,6 @@ export default function About() {
       </ContentSection>
       <ContentSection label="Meet the founder" title={company.founder} wide>
         <div className={s.founderProfile}>
-          <Image
-          src={withBasePath("/images/founder/fatima.jpeg")}
-          alt="Fatima Mugaro — Founder of FATU.E.D"
-          width={480}
-          height={600}
-          sizes="(max-width: 768px) 100vw, 480px"
-          loading="lazy"
-          className={s.founderPortrait}
-        />
           <div>
             <p className={s.subheading}>{company.titles}</p>
             {company.profile.founderStory.map((paragraph) => (
