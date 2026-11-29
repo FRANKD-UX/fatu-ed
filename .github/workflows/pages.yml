@@ -37,9 +37,9 @@ jobs:
           npm run build
           npm run check:export
         env:
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: "https://fatued.co.za"
           STATIC_EXPORT: "true"
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
