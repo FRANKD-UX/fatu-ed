@@ -2,7 +2,7 @@ name: Deploy to Cloudflare Workers
 
 on:
   push:
-    branches: [main, cloudflare/migrate-to-workers-static-assets]
+    branches: [main, cloudflare/deploy-approved-design]
   workflow_dispatch:
 
 permissions:
