@@ -56,17 +56,38 @@ Division CTAs use `/contact?topic=designs#enquiry`, `?topic=trading` or `?topic=
 
 Do not commit, push or deploy without explicit approval.
 
-## GitHub Pages publishing
+## Deployment
 
-The workflow in `.github/workflows/pages.yml` validates the site, exports static files and publishes `out/` to GitHub Pages when `main` is pushed. Pages must use **GitHub Actions** as its publishing source. GitHub supplies the site origin and repository subpath to the build; links, canonical URLs, sitemap entries and original-image paths preserve that subpath.
+The site supports two deployment targets with a single codebase.
 
-Local `npm run dev`, `npm run build` and `npm start` retain their normal Next.js server behavior. To reproduce the GitHub Pages export locally:
+### Cloudflare Workers Static Assets (recommended)
+
+The workflow in `.github/workflows/cloudflare-workers.yml` validates, builds and deploys `out/` to [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) on every push to `main`. A `wrangler.jsonc` at the repository root configures the deployment. Workers serves from the root domain with clean URLs and no subpath.
+
+Requires a `CLOUDFLARE_API_TOKEN` secret in the GitHub repository (create one at https://dash.cloudflare.com/profile/api-tokens with the **Workers Edit** template).
+
+```sh
+# Local Workers build
+STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH= NEXT_PUBLIC_SITE_URL=https://fatued.co.za npm run build
+STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH= NEXT_PUBLIC_SITE_URL=https://fatued.co.za npm run check:export
+
+# Preview locally with Wrangler
+npx wrangler dev
+```
+
+### GitHub Pages (legacy)
+
+The workflow in `.github/workflows/pages.yml` preserves the existing GitHub Pages deployment. It uses the repository subpath `/fatu-ed` and GitHub Actions publishing.
 
 ```sh
 STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH=/fatu-ed NEXT_PUBLIC_SITE_URL=https://frankd-ux.github.io/fatu-ed/ npm run build
 STATIC_EXPORT=true NEXT_PUBLIC_BASE_PATH=/fatu-ed NEXT_PUBLIC_SITE_URL=https://frankd-ux.github.io/fatu-ed/ npm run check:export
 ```
 
-Serve `out/` with a static server mounted at `/fatu-ed/`; `next start` is for the normal server build, not a static export. GitHub Pages builds use trailing slashes so each route has an `index.html`, and disable server-side image optimization because Pages has no Node.js server. Approved images remain lazy-loaded with their original dimensions and aspect-ratio treatment.
+### Build modes
+
+Local `npm run dev`, `npm run build` and `npm start` retain their normal Next.js server behavior. Static export requires `STatic_EXPORT=true`. Set `NEXT_PUBLIC_BASE_PATH` to the repository subpath for GitHub Pages (`/fatu-ed`) or leave it empty for root-domain hosting (Workers).
+
+Serve `out/` with any static server. `next start` is for the normal server build, not a static export. Static builds use trailing slashes and disable server-side image optimization. Approved images remain lazy-loaded with their original dimensions.
 
 Source archives, local environment files, tool credentials, dependencies and generated output are excluded from Git. Future form backends remain separate from this static hosting setup.

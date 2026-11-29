@@ -81,6 +81,11 @@ for (const [route, { links, ids }] of pages) {
       );
     } else if (link.startsWith("/") && !link.startsWith("//")) {
       const url = new URL(link, siteRoot);
+      // Image and file links are not page routes; verify they exist in out/.
+      const filePath = decodeURIComponent(
+        url.pathname.slice(basePath.length),
+      ).replace(/^\//, "");
+      if (filePath && existsSync(join("out", filePath))) continue;
       const target = pages.get(normalized(url.pathname));
       assert(target, `${route}: unknown internal destination ${link}`);
       if (url.hash)
@@ -91,7 +96,7 @@ for (const [route, { links, ids }] of pages) {
     }
   }
 }
-assert(existsSync("out/404.html"), "Missing GitHub Pages 404 page");
+assert(existsSync("out/404.html"), "Missing 404 page");
 const sitemap = readFileSync("out/sitemap.xml", "utf8");
 assert.equal((sitemap.match(/<url>/g) || []).length, routes.length);
 for (const route of routes)

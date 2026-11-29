@@ -10,4 +10,5 @@ src.zip
 .agents/
 .codex/
 .aws/
+.wrangler/
 .DS_Store
