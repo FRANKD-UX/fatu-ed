@@ -61,12 +61,12 @@ const collections = [
   {
     title: "Millinery & statement hats",
     detail: "Discuss church hats and millinery to complete your look with a personal touch.",
-    src: "/images/designs/design-03.jpeg",
-    alt: "Two women wearing crimson satin dresses and decorative wide-brimmed hats",
-    width: 960,
-    height: 1280,
-    caption: "Wide brims & coordinated dresses",
-    href: "/designs#finishing-touches",
+    src: "/images/hats/unnamed.jpg",
+    alt: "Pink handmade hat with sculpted loops and ribbon details",
+    width: 1024,
+    height: 1024,
+    caption: "Sculpted loops & ribbon details",
+    href: "/millinery",
   },
 ] as const;
 

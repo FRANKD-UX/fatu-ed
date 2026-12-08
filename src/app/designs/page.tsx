@@ -47,7 +47,7 @@ export default function Designs() {
           <p className={s.heroIntro}>For Sunday best and life’s special occasions. Discover elegant dresses, tailored garments and coordinated hats, with the colour and detail that make them your own.</p>
           <div className={s.experience}><p><strong>26 Years</strong><span>of Sewing &amp; Garment Production Experience</span></p><span>Mdantsane, East London, Eastern Cape</span></div>
           <div className={`${s.actions} ${s.heroActions}`}><LinkButton href={whatsappEnquiry(designEnquiry)}>Request a Custom Design</LinkButton><LinkButton href="#portfolio" variant="secondary">Explore Our Portfolio</LinkButton><Link href="/contact?topic=designs#enquiry" className={s.textLink}>Prefer to prepare a design enquiry?</Link></div>
-          <span className={s.heroFootnote}>Churchwear · Occasionwear · Choir uniforms · Millinery</span>
+          <span className={s.heroFootnote}>Churchwear · Occasionwear · Choir uniforms · <Link href="/millinery">Millinery</Link></span>
         </div>
         <figure className={s.heroPhoto}>
           <Image src={withBasePath("/images/designs/design-01.jpeg")} alt="White dress with lace detailing, styled with a white wide-brimmed hat" width={960} height={1280} sizes="(max-width: 760px) 100vw, 48vw" preload />

@@ -15,6 +15,7 @@ const routes = [
   "about",
   "general-trading",
   "designs",
+  "millinery",
   "academy",
   "contact",
 ];

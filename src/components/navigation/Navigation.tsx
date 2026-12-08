@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { navigation } from "@/content/navigation";
 import styles from "./Navigation.module.scss";
 // Keep the footer's source order while giving fashion prominence in the header.
-const headerNavigation = [navigation[0], navigation[3], navigation[1], navigation[2], navigation[4], navigation[5]];
+const headerOrder = ["/", "/designs", "/millinery", "/about", "/general-trading", "/academy", "/contact"];
+const headerNavigation = headerOrder.map((href) => navigation.find((item) => item.href === href)!);
 export function Navigation() {
   const pathname = usePathname().replace(/\/+$/, "") || "/";
   const [open, setOpen] = useState(false);

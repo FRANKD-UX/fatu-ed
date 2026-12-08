@@ -16,10 +16,10 @@ const logos = {
     height: 1254,
   },
   academy: {
-    src: "/images/academy/fatima-fashion-workshop.webp",
-    alt: "FATU.E.D founder Fatima Mugaro in a fashion design workshop, with the FATU.E.D General Trading logo displayed above her.",
-    width: 1086,
-    height: 1448,
+    src: "/images/branding/academy-logo.jpeg",
+    alt: "Fatu.E.D Old School Academy artwork featuring a sewing machine, dress form and blue and gold lettering",
+    width: 1254,
+    height: 1254,
   },
 } as const;
 

@@ -30,8 +30,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-ZA">
-      <body>
+    <html lang="en-ZA" data-scroll-behavior="smooth">
+      {/* Browser extensions can add body attributes before React hydrates.
+          Limit suppression to this element; descendants remain checked. */}
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

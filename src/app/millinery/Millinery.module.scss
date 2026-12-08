@@ -1,0 +1,42 @@
+@use "../../styles/variables" as v;
+
+.eyebrow { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; line-height: 1.6; color: v.$blue; }
+.sectionHeading { margin-bottom: 2.5rem;
+  h1 { font-family: Georgia, serif; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.15; color: v.$navy; margin: 1rem 0 0; }
+  em { font-weight: 400; color: v.$blue; }
+}
+.millinery { max-width: 1320px; margin: auto; padding: clamp(3.5rem, 7vw, 7rem) clamp(1.25rem, 4vw, 4rem); border-top: 1px solid var(--rule); scroll-margin-top: 6rem;
+  .sectionHeading h1 { max-width: 54rem; }
+  h2 { color: v.$navy; font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 1rem; }
+}
+.millineryIntro { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem;
+  p { margin-top: 0; font-size: .95rem; }
+}
+.millinerySpecialities { border-left: 2px solid v.$gold; padding-left: 1.5rem;
+  h2 { font-size: 1.4rem; }
+  ul { margin: 0; padding-left: 1.25rem; }
+  li { padding-bottom: .5rem; font-size: .9rem; }
+  li::marker { color: v.$blue; }
+}
+.millineryJourney { margin-top: 3rem;
+  p { max-width: 48rem; font-size: .95rem; }
+}
+.millineryGallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 1.5rem; margin-top: 2rem;
+  figure { margin: 0; min-width: 0; }
+  a { display: block; background: rgba(v.$gold, .1); }
+  img { display: block; width: 100%; height: auto; }
+  figcaption { padding-top: .75rem; color: v.$navy; font-size: .8rem; }
+}
+.millineryFinish { margin-top: 2.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem;
+  > p { max-width: 45rem; }
+  .millinerySignature { font-family: Georgia, serif; font-size: 1.3rem; color: v.$navy; margin-bottom: 1.5rem; }
+}
+
+.millinery { --rule: #{v.$gold}; color: v.$ink;
+  h2 { font-family: Georgia, serif; }
+  a:focus-visible { outline: 3px solid v.$blue; outline-offset: 4px; }
+}
+@media (max-width: 760px) {
+  .millineryIntro, .millineryGallery { grid-template-columns: 1fr; }
+  .millineryGallery { gap: 2rem; }
+}
