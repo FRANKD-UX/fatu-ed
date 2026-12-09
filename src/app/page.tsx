@@ -41,11 +41,11 @@ const collections = [
   {
     title: "Traditional attire",
     detail: "Bring your cultural references, colours and garment ideas into the design conversation.",
-    src: "/images/designs/design-11.jpeg",
-    alt: "Blue patterned dress with flared sleeves, worn with a colourful beaded headpiece",
-    width: 1066,
-    height: 1600,
-    caption: "Blue print & a beaded headpiece",
+    src: "/images/traditional/blackandwhite%20.jpg",
+    alt: "Couple wearing coordinated white traditional attire with black trim and a black headwrap",
+    width: 582,
+    height: 878,
+    caption: "Coordinated black & white attire",
     href: "/contact?topic=designs#enquiry",
   },
   {
