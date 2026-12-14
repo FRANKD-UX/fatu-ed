@@ -177,7 +177,7 @@ export default function Home() {
 
       <section className={s.founder} aria-labelledby="founder-heading">
         <figure className={s.founderPortrait}>
-          <Image src={withBasePath("/images/founder/fatima.jpeg")} alt="Fatima Mugaro, founder of FATU.E.D" width={480} height={600} sizes="(max-width: 599px) 85vw, 32vw" loading="lazy" />
+          <Image src={withBasePath("/images/academy/Branded%20Fashion%20Atelier%20Portrait.png")} alt="Fatima Mugaro, founder of FATU.E.D, in her fashion atelier" width={1086} height={1448} sizes="(max-width: 599px) 85vw, 32vw" loading="lazy" />
           <figcaption>Dream. Design. Create. Sew. Grow.</figcaption>
         </figure>
         <div className={s.founderCopy}>
