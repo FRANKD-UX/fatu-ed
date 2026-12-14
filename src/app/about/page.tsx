@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { withBasePath } from "@/config/paths";
-import { DivisionLogo } from "@/components/divisions/DivisionLogo";
 import {
   PageHero,
   ContentSection,
@@ -54,7 +53,6 @@ export default function About() {
               <p>“{company.quote}”</p>
               <cite>{company.founder}</cite>
             </blockquote>
-            <DivisionLogo division="academy" />
           </div>
         </div>
       </ContentSection>
